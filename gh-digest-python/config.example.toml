@@ -1,0 +1,34 @@
+# Copy to config.toml and edit. Holds no secrets.
+
+# The model uses these two to judge what is relevant to you.
+about_me = "Creator, lead architect and core maintainer of OpenChoreo, which is being renamed to OpenRiti. Also lead architect of Ballerina. Owns final design decisions on OpenChoreo's API model."
+topics = [
+  "Agent and AgentType as first-class concepts, and agent runtimes such as kagent, Agent Substrate and agent-sandbox",
+  "Endpoint and EndpointType, dependencies between components, MCP and A2A endpoints",
+  "Removing the Workload CR and merging it into Component",
+  "Release lines and running several versions of a component side by side",
+  "Brownfield adoption, pre-provisioned namespaces and extensible workload types",
+  "The OpenRiti rename and the 1.4 release",
+  "Proposals that change CRDs or the public API",
+]
+
+[github]
+ignore_repos = []      # "owner/repo" or "owner/*"
+ignore_users = []      # extra accounts to treat as bots
+ignore_comments = []   # treat comments starting with any of these as bot activity, such as "<!-- my-review-tool"
+include_read = false   # true also covers notifications you already opened
+
+[llm]
+base_url = "http://localhost:11434/v1"   # Ollama. LM Studio is http://localhost:1234/v1, LiteLLM is http://localhost:4000/v1
+model = "gpt-oss:120b"                   # change to a model you run. For LiteLLM, its model_name there
+timeout_seconds = 300
+
+[email]
+to = "you@example.com"
+from = "you@gmail.com"
+send_with = "smtp"     # or "resend", which uses its web API and ignores the smtp_ settings
+smtp_host = "smtp.gmail.com"
+smtp_port = 587        # 465 also works
+smtp_username = ""     # empty means the "from" address. Resend needs "resend"
+send_empty = false     # true sends an email even when nothing needs you
+separate_repos = []    # "owner/repo" or "owner/*". Each gets its own email; the rest share one
