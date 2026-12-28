@@ -7,8 +7,6 @@ metadata:
 # No endpoints: this is a scheduled task and nothing connects to it.
 
 # "name" under secretKeyRef is the SecretReference that points to OpenBao.
-# config.toml is not listed here because it holds personal settings and this
-# repository is public. The ReleaseBinding adds it.
 configurations:
   env:
     - name: GH_DIGEST_GITHUB_TOKEN
@@ -26,3 +24,13 @@ configurations:
         secretKeyRef:
           name: gh-digest-python
           key: GH_DIGEST_LLM_API_KEY
+  # Mounted as /etc/gh-digest/config.toml, where the Dockerfile's CMD looks for it.
+  # It comes from OpenBao because it holds personal settings and this repository is
+  # public. "valueFrom.path" would need the file to be committed.
+  files:
+    - name: config.toml
+      mountPath: /etc/gh-digest
+      valueFrom:
+        secretKeyRef:
+          name: gh-digest-python
+          key: CONFIG_TOML
