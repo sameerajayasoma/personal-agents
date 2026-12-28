@@ -14,15 +14,15 @@ configurations:
     - name: GH_DIGEST_GITHUB_TOKEN
       valueFrom:
         secretKeyRef:
-          name: gh-digest
+          name: gh-digest-python
           key: GH_DIGEST_GITHUB_TOKEN
     - name: GH_DIGEST_SMTP_PASSWORD
       valueFrom:
         secretKeyRef:
-          name: gh-digest
+          name: gh-digest-python
           key: GH_DIGEST_SMTP_PASSWORD
     - name: GH_DIGEST_LLM_API_KEY
       valueFrom:
         secretKeyRef:
-          name: gh-digest
+          name: gh-digest-python
           key: GH_DIGEST_LLM_API_KEY
