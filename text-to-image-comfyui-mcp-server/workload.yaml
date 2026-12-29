@@ -12,6 +12,8 @@ endpoints:
     type: HTTP
     port: 7999 # the port the server listens on
     basePath: /mcp
+    visibility:
+      - external
 
 configurations:
   env:
