@@ -22,7 +22,7 @@ Run every command from this folder.
    uv sync
    ```
 
-3. **Start the server.** It listens at `http://127.0.0.1:7999/mcp` and expects ComfyUI at `http://127.0.0.1:8188`. If yours is elsewhere, add `--comfy-url`.
+3. **Start the server.** It listens at `http://127.0.0.1:7999/mcp` and expects ComfyUI at `http://127.0.0.1:8188`. If yours is elsewhere, add `--comfy-url` or set `COMFYUI_URL`.
 
    ```
    uv run comfyui-image-mcp
@@ -49,6 +49,12 @@ uv run comfyui-image-mcp --workflow my-workflow.json --prompt-node 6 --seed-node
 ```
 
 Leave out `--seed-node` if the workflow has no seed. If the workflow makes several images, the tool returns the first.
+
+## Run it on OpenChoreo
+
+Create a `deployment/service` component that builds this folder with the `dockerfile-builder` workflow. [workload.yaml](workload.yaml) declares the endpoint and sets `COMFYUI_URL`, which you can override for each environment. Its default suits a local cluster in Docker Desktop, with ComfyUI on the same machine.
+
+Components in the same project connect to `http://<component-name>:7999/mcp`. To let other projects connect, add `visibility: [namespace]` to the endpoint. Don't use `external`, because the server has no password.
 
 ## Seeds
 

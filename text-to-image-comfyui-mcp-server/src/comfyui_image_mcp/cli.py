@@ -1,6 +1,7 @@
 """Command line: read the options and start the server."""
 
 import argparse
+import os
 from importlib.metadata import version
 from pathlib import Path
 
@@ -18,7 +19,11 @@ def build_parser() -> argparse.ArgumentParser:
     add("--version", action="version", version=version("comfyui-image-mcp"))
     add("--host", default="127.0.0.1", help="address to listen on; 0.0.0.0 lets others connect (default: %(default)s)")
     add("--port", type=int, default=7999, help="port to listen on (default: %(default)s)")
-    add("--comfy-url", default="http://127.0.0.1:8188", help="where ComfyUI is running (default: %(default)s)")
+    add(
+        "--comfy-url",
+        default=os.environ.get("COMFYUI_URL") or "http://127.0.0.1:8188",
+        help="where ComfyUI is running; the COMFYUI_URL variable sets it too (default: %(default)s)",
+    )
     add("--timeout", type=float, default=900, help="seconds to wait for one image (default: %(default)s)")
 
     own = parser.add_argument_group("use your own workflow")

@@ -1,0 +1,20 @@
+# OpenChoreo workload descriptor. The build creates the Workload from it.
+apiVersion: openchoreo.dev/v1alpha1
+
+metadata:
+  name: comfyui-image-mcp
+
+# Only components in the same project can connect. Add "visibility: [namespace]" to
+# open it to other projects. Never "external": the server has no password.
+endpoints:
+  - name: mcp
+    displayName: MCP
+    type: HTTP
+    port: 7999 # the port the server listens on
+    basePath: /mcp
+
+configurations:
+  env:
+    # ComfyUI on the Mac, as seen from the local cluster. Override it per environment.
+    - name: COMFYUI_URL
+      value: http://host.docker.internal:8188
